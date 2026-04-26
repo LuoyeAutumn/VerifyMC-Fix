@@ -1,0 +1,516 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "save": "Save",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "close": "Close",
+    "clear": "Clear",
+    "search": "Search",
+    "filter": "Filter",
+    "refresh": "Refresh",
+    "export": "Export",
+    "import": "Import",
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Info",
+    "back_home": "Back to Home",
+    "second": "second",
+    "seconds": "seconds",
+    "user": "User",
+    "clear_search": "Clear search",
+    "complete": "Complete",
+    "continue": "Continue"
+  },
+  "a11y": {
+    "tabs": "Tabs",
+    "toggle_mobile_menu": "Toggle mobile menu"
+  },
+  "nav": {
+    "home": "Home",
+    "register": "Register",
+    "login": "Login",
+    "admin": "Admin",
+    "logout": "Logout"
+  },
+  "home": {
+    "title": "VerifyMC Whitelist System",
+    "subtitle": "Modern Minecraft Server Whitelist Management Platform",
+    "description": "Secure, efficient, and beautiful whitelist registration and management solution",
+    "welcome": "Welcome to",
+    "features": {
+      "title": "Core Features",
+      "security": {
+        "title": "Secure & Reliable",
+        "description": "Multi-layer verification ensures server security"
+      },
+      "modern": {
+        "title": "Modern Design",
+        "description": "Glassmorphism design style with outstanding visual experience"
+      },
+      "efficient": {
+        "title": "Efficient Management",
+        "description": "Intelligent review process improves management efficiency"
+      }
+    },
+    "cta": {
+      "register": "Register Now",
+      "learn_more": "Learn More"
+    },
+    "announcement": {
+      "title": "System Announcement",
+      "no_announcement": "No announcements"
+    }
+  },
+  "register": {
+    "title": "Whitelist Registration",
+    "subtitle": "Apply to join our Minecraft server whitelist",
+    "features": {
+      "secure": "Secure registration process",
+      "fast": "Fast approval turnaround",
+      "privacy": "Your privacy is protected"
+    },
+    "form": {
+      "username": "Username",
+      "username_placeholder": "Enter your game username",
+      "email": "Email Address",
+      "email_placeholder": "Enter your email address",
+      "code": "Email Verification Code",
+      "code_placeholder": "Enter email verification code",
+      "captcha": "Captcha",
+      "captcha_placeholder": "Enter captcha answer",
+      "captcha_refresh": "Click to refresh captcha",
+      "captcha_hint": "Click the image to refresh",
+      "password": "Password",
+      "password_placeholder": "Enter your password",
+      "password_hint": "Password must match regex: {regex}",
+      "platform": "Game Edition",
+      "platform_java": "Java",
+      "platform_bedrock": "Bedrock",
+      "submit": "Submit Whitelist Application",
+      "platform_bedrock_prefix_hint": "When Bedrock is selected, the {prefix} prefix will be added automatically for distinction"
+    },
+    "validation": {
+      "username_required": "Please enter username",
+      "username_format": "Invalid username format. Must match regex: {regex}",
+      "email_required": "Please enter email address",
+      "email_format": "Please enter a valid email address",
+      "code_required": "Please enter email verification code",
+      "captcha_required": "Please enter captcha answer",
+      "password_required": "Please enter password",
+      "password_format": "Invalid password format. Must match regex: {regex}"
+    },
+    "messages": {
+      "success": "Whitelist application submitted successfully, please wait for admin review",
+      "error": "Application submission failed, please try again later",
+      "user_exists": "Username or email already exists",
+      "username_exists": "Username already exists"
+    },
+    "sendCode": "Send Code",
+    "sending": "Sending...",
+    "codeSent": "Code sent! Please check your inbox.",
+    "sendFailed": "Failed to send code. Please try again.",
+    "rate_limited": "Verification code sent too frequently. Please wait {seconds} seconds before trying again",
+    "success": "Registration successful! Please wait for review.",
+    "failed": "Registration failed. Please try again.",
+    "usernameExists": "Username already exists",
+    "steps": {
+      "basic": "Basic Info",
+      "questionnaire": "Questionnaire",
+      "submit": "Submit"
+    },
+    "actions": {
+      "next_questionnaire": "Next: Questionnaire"
+    },
+    "summary": {
+      "username": "Username",
+      "email": "Email",
+      "questionnaire": "Questionnaire"
+    },
+    "questionnaire": {
+      "required": "You must pass the questionnaire before registration."
+    }
+  },
+  "notification": {
+    "register_success": "Registration successful! Your application is under review.",
+    "register_failed": "Registration failed, please try again later.",
+    "username_exists": "Username already exists"
+  },
+  "login": {
+    "title": "Login",
+    "subtitle": "Enter your account credentials",
+    "form": {
+      "login_method": "Login Method",
+      "method_username": "Username",
+      "method_email": "Email",
+      "method_phone": "Phone",
+      "verify_method": "Verification Method",
+      "method_password": "Password",
+      "method_code": "Code",
+      "code": "Verification Code",
+      "code_placeholder": "Enter 6-digit code",
+      "send_code": "Send Code",
+      "username": "Username",
+      "username_placeholder": "Enter username",
+      "email": "Email",
+      "email_placeholder": "Enter email",
+      "phone": "Phone Number",
+      "phone_placeholder": "Enter phone number",
+      "password": "Password",
+      "password_placeholder": "Enter password",
+      "submit": "Login"
+    },
+    "validation": {
+      "account_required": "Please enter account information",
+      "password_required": "Please enter password"
+    },
+    "messages": {
+      "success": "Login successful, redirecting to admin panel...",
+      "error": "Login failed, please try again later",
+      "invalid_credentials": "Invalid username or password",
+      "not_authorized": "You do not have admin privileges",
+      "system_error": "System configuration error, please contact server admin",
+      "network_error": "Network connection failed, please check your network and try again"
+    },
+    "account_selection": {
+      "title": "Select Account",
+      "subtitle": "Multiple accounts detected, please select one to login",
+      "back": "Back to login"
+    },
+    "forgot_password": {
+      "link": "Forgot password?",
+      "title": "Reset Password",
+      "subtitle": "Choose a verification method to receive code",
+      "verify_method": "Verification Method",
+      "method_email": "Email",
+      "method_phone": "Phone",
+      "email": "Email Address",
+      "email_placeholder": "Enter your email address",
+      "phone": "Phone Number",
+      "phone_placeholder": "Enter phone number",
+      "phone_required": "Please enter phone number",
+      "code": "Verification Code",
+      "code_placeholder": "Enter 6-digit code",
+      "new_password": "New Password",
+      "new_password_placeholder": "Enter new password",
+      "send_code": "Send Code",
+      "reset": "Reset Password",
+      "back_to_login": "Back to Login",
+      "code_sent": "Verification code sent!",
+      "reset_success": "Password reset successfully!",
+      "reset_failed": "Failed to reset password",
+      "disabled": "Forgot password feature is disabled"
+    },
+    "code_sent": "Login verification code sent, please check your inbox!"
+  },
+  "admin": {
+    "title": "Admin Panel",
+    "login_success": "Login successful, redirecting...",
+    "tabs": {
+      "review": "Pending Review",
+      "users": "All Users"
+    },
+    "review": {
+      "title": "Review Panel",
+      "table": {
+        "username": "Username",
+        "email": "Email",
+        "register_time": "Registration Time",
+        "actions": "Actions",
+        "questionnaire_score": "Questionnaire Score",
+        "questionnaire_reason": "Questionnaire Review Reason"
+      },
+      "actions": {
+        "approve": "Approve",
+        "reject": "Reject"
+      },
+      "no_pending": "No pending users",
+      "reject_modal": {
+        "title": "Reject Application",
+        "reason_label": "Rejection Reason",
+        "reason_placeholder": "Please enter the reason for rejection (optional)",
+        "cancel": "Cancel",
+        "confirm": "Reject"
+      },
+      "messages": {
+        "error": "Failed to load",
+        "approve_success": "Approval successful",
+        "reject_success": "Rejection successful",
+        "failed": "Operation failed",
+        "approve_failed": "Approval failed",
+        "reject_failed": "Rejection failed"
+      }
+    },
+    "users": {
+      "title": "User Management",
+      "search_placeholder": "Search username or email...",
+      "table": {
+        "username": "Username",
+        "email": "Email",
+        "status": "Status",
+        "register_time": "Registration Time",
+        "actions": "Actions"
+      },
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "banned": "Banned"
+      },
+      "actions": {
+        "change_password": "Change Password",
+        "delete": "Delete",
+        "ban": "Ban",
+        "unban": "Unban"
+      },
+      "change_password_modal": {
+        "title": "Change Password",
+        "new_password": "New Password",
+        "password_placeholder": "Enter new password"
+      },
+      "delete_modal": {
+        "title": "Confirm Delete",
+        "message": "Are you sure you want to delete user {username}? This action cannot be undone.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      },
+      "ban_modal": {
+        "title": "Confirm Ban",
+        "message": "Are you sure you want to ban user {username}?",
+        "confirm": "Ban",
+        "cancel": "Cancel"
+      },
+      "unban_modal": {
+        "title": "Confirm Unban",
+        "message": "Are you sure you want to unban user {username}?",
+        "confirm": "Unban",
+        "cancel": "Cancel"
+      },
+      "messages": {
+        "load_error": "Failed to load",
+        "delete_success": "Delete successful",
+        "delete_failed": "Delete failed",
+        "ban_success": "Ban successful",
+        "ban_failed": "Ban failed",
+        "unban_success": "Unban successful",
+        "unban_failed": "Unban failed",
+        "password_change_success": "Password changed successfully",
+        "password_change_failed": "Password change failed",
+        "error": "Operation failed"
+      },
+      "no_users": "No users",
+      "no_search_results": "No matching users found"
+    },
+    "announcement": {
+      "title": "Announcement Management",
+      "form": {
+        "content": "Announcement Content",
+        "content_placeholder": "Enter announcement content",
+        "submit": "Update Announcement"
+      },
+      "messages": {
+        "update_success": "Announcement updated successfully",
+        "error": "Update failed, please try again later"
+      }
+    },
+    "unban": "Unban"
+  },
+  "errors": {
+    "404": {
+      "title": "Page Not Found",
+      "message": "Sorry, the page you are looking for does not exist",
+      "back_home": "Back to Home"
+    },
+    "500": {
+      "title": "Server Error",
+      "message": "The server encountered an issue. Please try again later.",
+      "back_home": "Back to Home"
+    },
+    "network": "Network connection failed, please check network settings",
+    "timeout": "Request timeout, please try again later",
+    "unknown": "Unknown error, please try again later"
+  },
+  "pagination": {
+    "title": "Pagination",
+    "showing": "Showing",
+    "of": "of",
+    "items": "items",
+    "previous": "Previous",
+    "next": "Next",
+    "per_page": "Per page",
+    "page_numbers": "Page numbers",
+    "page": "Page {page}"
+  },
+  "version": {
+    "update_available": "New Version Available",
+    "new_version_detected": "New version detected",
+    "current_version": "Current Version",
+    "latest_version": "Latest Version",
+    "update_description": "We recommend updating to the latest version for better features and security.",
+    "remind_later": "Remind Later",
+    "skip_version": "Skip This Version",
+    "download_now": "Download Now",
+    "check_failed": "Version check failed"
+  },
+  "questionnaire": {
+    "title": "Registration Questionnaire",
+    "subtitle": "Please answer the following questions to help us know you better",
+    "not_enabled": "Questionnaire is not enabled",
+    "continue": "Continue",
+    "submit": "Submit Questionnaire",
+    "retry": "Try Again",
+    "passed": "Questionnaire Passed!",
+    "failed": "Questionnaire Not Passed",
+    "your_score": "Your Score",
+    "multiple_choice": "Multiple choice",
+    "answer_all": "Please answer all questions",
+    "load_error": "Failed to load questionnaire",
+    "submit_error": "Failed to submit questionnaire",
+    "text_placeholder": "Please enter your answer",
+    "length_hint": "Length requirement: {min}-{max} characters",
+    "unsupported_type": "Unsupported question type"
+  },
+  "discord": {
+    "link_button": "Link Discord",
+    "link_success": "Discord account linked successfully",
+    "link_failed": "Failed to link Discord account",
+    "linked": "Discord Linked",
+    "required_hint": "Discord account linking is required",
+    "required": "You must link your Discord account to register"
+  },
+  "sms": {
+    "title": "SMS Verification",
+    "phone": "Phone Number",
+    "countryCode": "Country Code",
+    "sendCode": "Send Code",
+    "resend": "Resend ({seconds}s)",
+    "codePlaceholder": "Enter verification code",
+    "phonePlaceholder": "Enter phone number",
+    "sent": "Code sent",
+    "failed": "Failed to send",
+    "invalidPhone": "Invalid phone number format",
+    "phoneLimit": "This phone number has reached the registration limit",
+    "rateLimited": "Too many requests. Please try again later.",
+    "notEnabled": "SMS verification not enabled",
+    "phoneNotFound": "Phone number not registered",
+    "selectCountryCode": "Select country code",
+    "code_expired": "Verification code expired, please get a new one",
+    "code_attempts_exceeded": "Too many verification attempts, please get a new code",
+    "code_invalid": "Invalid verification code",
+    "remaining_attempts": "Remaining attempts: {count}"
+  },
+  "auth": {
+    "required": "Required",
+    "optional": "Optional",
+    "verificationProgress": "Verification Progress",
+    "minOptionalRequired": "At least {count} optional verification(s) required"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "sections": {
+      "player": "Player",
+      "admin": "Admin"
+    },
+    "roles": {
+      "admin": "Admin",
+      "player": "Player"
+    },
+    "menu": {
+      "profile": "Profile",
+      "downloads": "Downloads",
+      "server_status": "Server Status",
+      "user_management": "User Management",
+      "audit_log": "Audit Log"
+    },
+    "profile": {
+      "edit_profile": "Edit Profile",
+      "change_password": "Change Password",
+      "current_password": "Current Password",
+      "current_password_placeholder": "Enter current password",
+      "new_password": "New Password",
+      "new_password_placeholder": "Enter new password",
+      "change_password_btn": "Change Password",
+      "password_required": "Please fill in all password fields",
+      "password_change_success": "Password changed successfully",
+      "save_success": "Profile saved successfully",
+      "password_method": "Verification Method",
+      "password_method_current": "Current Password",
+      "password_method_email": "Email Verification Code",
+      "email_code": "Verification Code",
+      "email_code_placeholder": "Enter 6-digit code",
+      "send_code": "Send Code",
+      "email_code_sent": "Verification code sent"
+    },
+    "downloads": {
+      "title": "Download Center",
+      "description": "Download client, modpacks and other resources for the server",
+      "download": "Download",
+      "no_resources": "No resources available",
+      "no_resources_hint": "Please check back later",
+      "instructions_title": "Installation Instructions",
+      "instruction_1": "Download the required resource files",
+      "instruction_2": "Place the files in your Minecraft game directory",
+      "instruction_3": "Launch the game and join the server"
+    },
+    "server_status": {
+      "title": "Server Status",
+      "online": "Online",
+      "offline": "Offline",
+      "players": "Players",
+      "tps": "TPS",
+      "memory": "Memory",
+      "version": "Version",
+      "online_players": "Online Players",
+      "no_players": "No players online",
+      "api_not_available": "Server status API not implemented, showing mock data"
+    },
+    "audit_log": {
+      "title": "Audit Log",
+      "all_actions": "All Actions",
+      "search_placeholder": "Search operator, target or detail...",
+      "load_error": "Failed to load audit logs",
+      "system": "System",
+      "actions": {
+        "approve": "Approve",
+        "reject": "Reject",
+        "ban": "Ban",
+        "unban": "Unban",
+        "delete": "Delete",
+        "password_change": "Password Change",
+        "password_migration": "Password Migration",
+        "email_update": "Email Update",
+        "admin_access_denied": "Access Denied"
+      },
+      "table": {
+        "time": "Time",
+        "action": "Action",
+        "operator": "Operator",
+        "target": "Target",
+        "detail": "Detail"
+      },
+      "no_logs": "No audit logs available"
+    }
+  },
+  "footer": {
+    "copyright": "VerifyMC by KiteMC Team 2025-{year}",
+    "made_with": "Made with love"
+  },
+  "a11y": {
+    "stepper_nav": "Step navigation, {total} steps total, currently on step {current}",
+    "step_content": "Step {step} content",
+    "back_to_step": "Go back to step {step}",
+    "complete_all": "Complete all steps",
+    "forward_to_step": "Proceed to step {step}",
+    "step_x": "Step {step}",
+    "current_step": "Current step",
+    "completed": "Completed",
+    "incomplete": "Incomplete"
+  }
+}

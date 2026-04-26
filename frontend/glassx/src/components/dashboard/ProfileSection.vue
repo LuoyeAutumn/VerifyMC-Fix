@@ -1,0 +1,376 @@
+<template>
+  <div class="max-w-4xl mx-auto flex flex-col gap-4">
+    <Card class="flex flex-col sm:flex-row items-center gap-6 p-6 text-center sm:text-left">
+      <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white">
+        <User class="w-12 h-12" />
+      </div>
+      <div class="flex-1">
+        <h2 class="text-2xl font-bold text-white mb-1">{{ userInfo?.username || $t('common.user') }}</h2>
+        <p class="text-white/60 m-0">{{ userInfo?.email || '' }}</p>
+      </div>
+    </Card>
+
+    <!-- Profile Form -->
+    <Card class="p-6">
+      <h3 class="text-lg font-semibold text-white mb-5">{{ $t('dashboard.profile.edit_profile') }}</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-2">
+          <Label>{{ $t('register.form.username') }}</Label>
+          <Input :value="userInfo?.username" disabled class="opacity-60 cursor-not-allowed" />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <Label>{{ $t('register.form.email') }}</Label>
+          <Input
+            v-model="form.email"
+            :placeholder="$t('register.form.email_placeholder')"
+            :disabled="saving || emailVerificationEnabled"
+          />
+        </div>
+      </div>
+
+      <div v-if="!emailVerificationEnabled" class="mt-5 flex justify-end">
+        <Button @click="saveProfile" :disabled="saving" variant="default">
+          <div v-if="saving" class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2"></div>
+          {{ saving ? $t('common.loading') : $t('common.save') }}
+        </Button>
+      </div>
+    </Card>
+
+    <!-- Change Password -->
+    <Card class="p-6">
+      <h3 class="text-lg font-semibold text-white mb-5">{{ $t('dashboard.profile.change_password') }}</h3>
+
+      <!-- Password Method Selection -->
+      <div class="mb-5">
+        <Label class="mb-2 block">{{ $t('dashboard.profile.password_method') }}</Label>
+        <div class="flex gap-2">
+          <Button
+            :variant="passwordMethod === 'current' ? 'default' : 'outline'"
+            size="sm"
+            @click="passwordMethod = 'current'"
+          >
+            {{ $t('dashboard.profile.password_method_current') }}
+          </Button>
+          <Button
+            :variant="passwordMethod === 'email' ? 'default' : 'outline'"
+            size="sm"
+            @click="passwordMethod = 'email'"
+          >
+            {{ $t('dashboard.profile.password_method_email') }}
+          </Button>
+        </div>
+      </div>
+
+      <!-- Current Password Method -->
+      <div v-if="passwordMethod === 'current'" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-2">
+          <Label>{{ $t('dashboard.profile.current_password') }}</Label>
+          <Input
+            v-model="passwordForm.currentPassword"
+            type="password"
+            :placeholder="$t('dashboard.profile.current_password_placeholder')"
+            :disabled="changingPassword"
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <Label>{{ $t('dashboard.profile.new_password') }}</Label>
+          <Input
+            v-model="passwordForm.newPassword"
+            type="password"
+            :placeholder="$t('dashboard.profile.new_password_placeholder')"
+            :disabled="changingPassword"
+          />
+        </div>
+      </div>
+
+      <!-- Email Code Method -->
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-2">
+          <Label>{{ $t('dashboard.profile.email_code') }}</Label>
+          <div class="flex gap-2">
+            <Input
+              v-model="passwordForm.emailCode"
+              :placeholder="$t('dashboard.profile.email_code_placeholder')"
+              maxlength="6"
+              class="flex-1"
+              :disabled="changingPassword"
+            />
+            <Button
+              variant="outline"
+              :disabled="sendCodeLoading || cooldownSeconds > 0"
+              @click="sendEmailCode"
+            >
+              <span v-if="sendCodeLoading">{{ $t('register.sending') }}</span>
+              <span v-else-if="cooldownSeconds > 0">{{ cooldownSeconds }}s</span>
+              <span v-else>{{ $t('dashboard.profile.send_code') }}</span>
+            </Button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <Label>{{ $t('dashboard.profile.new_password') }}</Label>
+          <Input
+            v-model="passwordForm.newPassword"
+            type="password"
+            :placeholder="$t('dashboard.profile.new_password_placeholder')"
+            :disabled="changingPassword"
+          />
+        </div>
+      </div>
+
+      <div class="mt-5 flex justify-end">
+        <Button @click="changePassword" :disabled="changingPassword" variant="outline">
+          <div v-if="changingPassword" class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2"></div>
+          {{ changingPassword ? $t('common.loading') : $t('dashboard.profile.change_password_btn') }}
+        </Button>
+      </div>
+    </Card>
+
+    <!-- Discord Status -->
+    <Card v-if="discordEnabled" class="p-6">
+      <h3 class="text-lg font-semibold text-white mb-5">{{ $t('discord.linked') }}</h3>
+      <div class="flex items-center">
+        <div v-if="discordStatus?.linked" class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#5865F2]/20 flex items-center justify-center text-[#5865F2] overflow-hidden">
+            <img
+              v-if="discordStatus.user?.avatar"
+              :src="`https://cdn.discordapp.com/avatars/${discordStatus.user.id}/${discordStatus.user.avatar}.png`"
+              alt="Discord Avatar"
+              class="w-full h-full object-cover"
+            />
+            <User v-else class="w-8 h-8" />
+          </div>
+          <div class="flex flex-col">
+            <span class="font-semibold text-white">{{ discordStatus.user?.globalName || discordStatus.user?.username }}</span>
+            <span class="text-sm text-white/50">@{{ discordStatus.user?.username }}</span>
+          </div>
+        </div>
+        <div v-else class="flex items-center justify-between w-full">
+          <p class="text-white/60 m-0">{{ $t('discord.required_hint') }}</p>
+          <Button @click="linkDiscord" variant="outline">
+            {{ $t('discord.link_button') }}
+          </Button>
+        </div>
+      </div>
+    </Card>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, computed, onMounted, inject, onUnmounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { User } from 'lucide-vue-next'
+import { useNotification } from '@/composables/useNotification'
+import { sessionService } from '@/services/session'
+import { apiService, type ConfigResponse } from '@/services/api'
+import Label from '@/components/ui/Label.vue'
+import Input from '@/components/ui/Input.vue'
+import Button from '@/components/ui/Button.vue'
+import Card from '@/components/ui/Card.vue'
+import type { UserInfo, DiscordStatus } from '@/types'
+
+const { t, locale } = useI18n()
+const notification = useNotification()
+const config = inject<{ value: ConfigResponse }>('config', { value: {} as ConfigResponse })
+
+const userInfo = ref<UserInfo | null>(null)
+const saving = ref(false)
+const changingPassword = ref(false)
+const discordStatus = ref<DiscordStatus | null>(null)
+const passwordMethod = ref<'current' | 'email'>('current')
+const sendCodeLoading = ref(false)
+const cooldownSeconds = ref(0)
+let cooldownTimer: ReturnType<typeof setInterval> | null = null
+
+const form = ref({
+  email: '',
+})
+
+const passwordForm = ref({
+  currentPassword: '',
+  newPassword: '',
+  emailCode: '',
+})
+
+const discordEnabled = computed(() => config.value?.discord?.enabled)
+const emailVerificationEnabled = computed(() => config.value?.authMethods?.includes('email') ?? false)
+
+const loadUserInfo = async () => {
+  userInfo.value = sessionService.getUserInfo()
+  if (userInfo.value) {
+    form.value.email = userInfo.value.email || ''
+  }
+}
+
+const loadDiscordStatus = async () => {
+  if (!userInfo.value?.username) return
+  try {
+    const response = await apiService.getDiscordStatus(userInfo.value.username)
+    if (response.success) {
+      discordStatus.value = response
+    }
+  } catch (error) {
+    console.error('Failed to load Discord status:', error)
+  }
+}
+
+const saveProfile = async () => {
+  saving.value = true
+  try {
+    const response = await apiService.updateUserInfo({
+      email: form.value.email,
+      language: locale.value,
+    })
+    if (response.success) {
+      notification.success(t('dashboard.profile.save_success'))
+      if (userInfo.value) {
+        userInfo.value.email = form.value.email
+        sessionService.setUserInfo(userInfo.value)
+      }
+    } else {
+      notification.error(response.message || t('common.error'))
+    }
+  } catch {
+    notification.error(t('common.error'))
+  } finally {
+    saving.value = false
+  }
+}
+
+const startCooldown = (seconds: number) => {
+  cooldownSeconds.value = seconds
+  if (cooldownTimer) {
+    clearInterval(cooldownTimer)
+  }
+  cooldownTimer = setInterval(() => {
+    if (cooldownSeconds.value > 0) {
+      cooldownSeconds.value--
+    } else {
+      if (cooldownTimer) {
+        clearInterval(cooldownTimer)
+        cooldownTimer = null
+      }
+    }
+  }, 1000)
+}
+
+const sendEmailCode = async () => {
+  if (!userInfo.value?.email) {
+    notification.error(t('register.validation.email_required'))
+    return
+  }
+
+  sendCodeLoading.value = true
+  try {
+    const response = await apiService.forgotPasswordSendCode({
+      account: userInfo.value.email,
+      language: locale.value,
+    })
+
+    if (response.success) {
+      notification.success(t('dashboard.profile.email_code_sent'))
+      if (response.remainingSeconds) {
+        startCooldown(response.remainingSeconds)
+      } else {
+        startCooldown(60)
+      }
+    } else {
+      notification.error(response.message || t('register.sendFailed'))
+      if (response.remainingSeconds) {
+        startCooldown(response.remainingSeconds)
+      }
+    }
+  } catch {
+    notification.error(t('register.sendFailed'))
+  } finally {
+    sendCodeLoading.value = false
+  }
+}
+
+const changePassword = async () => {
+  if (passwordMethod.value === 'current') {
+    if (!passwordForm.value.currentPassword || !passwordForm.value.newPassword) {
+      notification.error(t('dashboard.profile.password_required'))
+      return
+    }
+
+    changingPassword.value = true
+    try {
+      const response = await apiService.userChangePassword({
+        currentPassword: passwordForm.value.currentPassword,
+        newPassword: passwordForm.value.newPassword,
+        language: locale.value,
+      })
+      if (response.success) {
+        notification.success(t('dashboard.profile.password_change_success'))
+        passwordForm.value = { currentPassword: '', newPassword: '', emailCode: '' }
+      } else {
+        notification.error(response.message || t('common.error'))
+      }
+    } catch {
+      notification.error(t('common.error'))
+    } finally {
+      changingPassword.value = false
+    }
+  } else {
+    if (!passwordForm.value.emailCode || !passwordForm.value.newPassword) {
+      notification.error(t('dashboard.profile.password_required'))
+      return
+    }
+
+    if (!userInfo.value?.email) {
+      notification.error(t('register.validation.email_required'))
+      return
+    }
+
+    changingPassword.value = true
+    try {
+      const response = await apiService.forgotPasswordReset({
+        email: userInfo.value.email,
+        code: passwordForm.value.emailCode,
+        password: passwordForm.value.newPassword,
+        language: locale.value,
+      })
+      if (response.success) {
+        notification.success(t('dashboard.profile.password_change_success'))
+        passwordForm.value = { currentPassword: '', newPassword: '', emailCode: '' }
+      } else {
+        notification.error(response.message || t('common.error'))
+      }
+    } catch {
+      notification.error(t('common.error'))
+    } finally {
+      changingPassword.value = false
+    }
+  }
+}
+
+const linkDiscord = async () => {
+  if (!userInfo.value?.username) return
+  try {
+    const response = await apiService.getDiscordAuthUrl(userInfo.value.username)
+    if (response.success && response.authUrl) {
+      window.open(response.authUrl, '_blank')
+    }
+  } catch {
+    notification.error(t('discord.link_failed'))
+  }
+}
+
+onMounted(() => {
+  loadUserInfo()
+  if (discordEnabled.value) {
+    loadDiscordStatus()
+  }
+})
+
+onUnmounted(() => {
+  if (cooldownTimer) {
+    clearInterval(cooldownTimer)
+    cooldownTimer = null
+  }
+})
+</script>
